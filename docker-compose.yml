@@ -1,0 +1,22 @@
+services:
+  eforsifre-app:
+    build:
+      context: ./docker/php
+      dockerfile: Dockerfile
+    container_name: eforsifre-app
+    working_dir: /var/www/html
+    volumes:
+      - ./:/var/www/html
+    ports:
+      - "8081:8000"
+    command: php artisan serve --host=0.0.0.0 --port=8000
+    networks:
+      - eforsifre_net
+      - ana_proje_agi
+
+networks:
+  eforsifre_net:
+    driver: bridge
+  ana_proje_agi:
+    external: true
+    name: eformaksan_default # Örn: eformaksan_default
